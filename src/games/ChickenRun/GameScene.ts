@@ -1,12 +1,14 @@
 // src/games/ChickenRun/GameScene.ts
 import Phaser from 'phaser';
 
-enum PlayerState {
-  IDLE,
-  JUMPING,
-  DUCKING,
-  SLIDING
-}
+export const PlayerState = {
+  IDLE: "IDLE",
+  JUMPING: "JUMPING",
+  DUCKING: "DUCKING",
+  SLIDING: "SLIDING"
+} as const;
+
+export type PlayerState = typeof PlayerState[keyof typeof PlayerState];
 
 export class GameScene extends Phaser.Scene {
   private player!: Phaser.Physics.Arcade.Sprite;
